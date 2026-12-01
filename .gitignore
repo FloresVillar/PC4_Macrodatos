@@ -5,3 +5,6 @@ ConsumoEnergiaADINELSA202303.csv
 *.pyc
 .DS_Store
 Thumbs.db
+
+# herramientas locales (gh CLI)
+.gh_cli/
