@@ -1,0 +1,7 @@
+# Dataset grande (no se versiona; descargarlo de PNDA)
+ConsumoEnergiaADINELSA202303.csv
+
+# Temporales
+*.pyc
+.DS_Store
+Thumbs.db

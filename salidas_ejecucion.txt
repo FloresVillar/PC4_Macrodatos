@@ -1,0 +1,79 @@
+Spark context Web UI available at http://192.168.1.2:4040
+Spark context available as 'sc' (master = local[*], app id = local-1796085668364).
+Spark session available as 'spark'.
+26/11/30 19:41:11 WARN SparkSession: Using an existing Spark session; only runtime SQL configurations will take effect.
+Registros iniciales: 77196
+Registros despues de limpieza: 76808
+
+==================== MODELOS DE CLASIFICACION ====================
+Decision Tree Classifier     | Accuracy: 0,5563 | Precision: 0,6789 | Recall: 0,5563 | F1-Score: 0,5225
+  -> GridSearch (F1): 0,5100, 0,5100, 0,5232, 0,5232
+Random Forest Classifier     | Accuracy: 0,5473 | Precision: 0,6761 | Recall: 0,5473 | F1-Score: 0,4898
+  -> GridSearch (F1): 0,4777, 0,4664, 0,4807, 0,4793
+Multiclass Logistic Reg.     | Accuracy: 0,5556 | Precision: 0,6397 | Recall: 0,5556 | F1-Score: 0,5230
+  -> GridSearch (F1): 0,5234, 0,5234, 0,4983, 0,4983
+  -> ObjectiveHistory LR Multiclase: 1,05589, 0,93415, 0,91098, 0,90320, 0,90267, 0,90210, 0,90189, 0,90185, 0,90180, 0,90179, 0,90177, 0,90176, 0,90175, 0,90175, 0,90174, 0,90174, 0,90174, 0,90174, 0,90174, 0,90174, 0,90174, 0,90174, 0,90174, 0,90174, 0,90174, 0,90174
+
+==================== MODELOS DE REGRESION ====================
+Decision Tree Regressor      | RMSE: 114,7049 | MSE: 13157,2043 | MAE: 38,0988 | R2: 0,6956
+  -> GridSearch (RMSE): 118,3142, 117,1584
+Linear Regression            | RMSE: 113,5719 | MSE: 12898,5875 | MAE: 50,8886 | R2: 0,7016
+  -> GridSearch (RMSE): 116,8445, 116,8445, 116,8444, 116,8449
+  -> ObjectiveHistory Linear Reg.: 0,49999, 0,26271, 0,17995, 0,16344, 0,16010, 0,15884, 0,15866, 0,15859, 0,15855, 0,15852, 0,15845, 0,15842, 0,15842, 0,15842, 0,15842, 0,15842, 0,15842, 0,15842, 0,15842, 0,15842
+Random Forest Regressor      | RMSE: 136,7770 | MSE: 18707,9563 | MAE: 42,5764 | R2: 0,5672
+  -> GridSearch (RMSE): 128,1276, 128,9663, 122,7487, 122,9739
+
+==================== MODELO DE AGRUPAMIENTO (K-MEANS) ====================
+K = 2 | Silhouette: 0,8281 | Perdida WSSSE: 140989,95
+K = 3 | Silhouette: 0,8943 | Perdida WSSSE: 69611,33
+K = 4 | Silhouette: 0,8882 | Perdida WSSSE: 49460,80
+K = 5 | Silhouette: 0,8523 | Perdida WSSSE: 44679,45
+
+Centroides del mejor modelo K-Means (K = 3):
+  Cluster 0: [-0.20440590683832874,2.6335945795158966,1.0569779907639867]
+  Cluster 1: [-0.040087153175869264,-0.33995109106498117,-0.20146908617941386]
+  Cluster 2: [9.108893766846249,-0.25515653937157,8.789688905127408]
+
+==================== EJEMPLOS DE PRUEBA (TEST) ====================
+--- Prueba Clasificacion (Random Forest) ---
++------------+------------+-------------------+----------+-----------+----------+
+|DEPARTAMENTO|TARIFA_CLEAN|POTENCIA_CONTRATADA|CONSUMO_KW|label_class|prediction|
++------------+------------+-------------------+----------+-----------+----------+
+|ANCASH      |BT5B        |1.0                |2.0       |0.0        |0.0       |
+|APURIMAC    |BT5B        |1.0                |0.0       |0.0        |0.0       |
+|AREQUIPA    |BT5B        |1.0                |0.0       |0.0        |0.0       |
+|AREQUIPA    |BT5B        |1.0                |2.0       |0.0        |0.0       |
+|AREQUIPA    |BT5B        |3.0                |33.0      |2.0        |0.0       |
+|AREQUIPA    |BT5B        |1.0                |54.0      |2.0        |0.0       |
+|AREQUIPA    |BT8         |85.0               |10.77     |1.0        |1.0       |
+|AYACUCHO    |BT5B        |1.0                |0.0       |0.0        |0.0       |
++------------+------------+-------------------+----------+-----------+----------+
+
+--- Prueba Regresion (Random Forest Regressor) ---
++------------+------------+----------+-------------------+-----------+------------------+
+|DEPARTAMENTO|TARIFA_CLEAN|CONSUMO_KW|POTENCIA_CONTRATADA|MONTO_SOLES|prediction        |
++------------+------------+----------+-------------------+-----------+------------------+
+|ANCASH      |BT5B        |2.0       |1.0                |0.0        |9.819752061126854 |
+|APURIMAC    |BT5B        |0.0       |1.0                |22.4       |10.997971262742956|
+|AREQUIPA    |BT5B        |0.0       |1.0                |0.0        |13.363344109978053|
+|AREQUIPA    |BT5B        |2.0       |1.0                |0.0        |13.363344109978053|
+|AREQUIPA    |BT5B        |33.0      |3.0                |64.0       |28.46329568554588 |
+|AREQUIPA    |BT5B        |54.0      |1.0                |38.6       |72.1257311517788  |
+|AREQUIPA    |BT8         |10.77     |85.0               |224.2      |347.27639906951174|
+|AYACUCHO    |BT5B        |0.0       |1.0                |0.0        |10.423105140943775|
++------------+------------+----------+-------------------+-----------+------------------+
+
+--- Prueba Agrupamiento (K-Means) ---
++------------+------------+----------+-------------------+-----------+----------+
+|DEPARTAMENTO|TARIFA_CLEAN|CONSUMO_KW|POTENCIA_CONTRATADA|MONTO_SOLES|prediction|
++------------+------------+----------+-------------------+-----------+----------+
+|ANCASH      |BT5B        |2.0       |1.0                |0.0        |1         |
+|APURIMAC    |BT5B        |0.0       |1.0                |22.4       |1         |
+|AREQUIPA    |BT5B        |0.0       |1.0                |0.0        |1         |
+|AREQUIPA    |BT5B        |2.0       |1.0                |0.0        |1         |
+|AREQUIPA    |BT5B        |33.0      |3.0                |64.0       |1         |
+|AREQUIPA    |BT5B        |54.0      |1.0                |38.6       |1         |
+|AREQUIPA    |BT8         |10.77     |85.0               |224.2      |0         |
+|AYACUCHO    |BT5B        |0.0       |1.0                |0.0        |1         |
++------------+------------+----------+-------------------+-----------+----------+
+
